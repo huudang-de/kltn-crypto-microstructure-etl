@@ -19,8 +19,8 @@ scope:
     - "2025-11"
 
 thresholds:
-  taker_fee_bps: 10.5
-  dislocation_bps: 20.0
+  taker_fee_bps: 10.5 # Ngưỡng tổng phí taker hai chân để xác định cơ hội arbitrage.
+  dislocation_bps: 20.0 # Ngưỡng chênh lệch giá để xác định cơ hội arbitrage.
 
 sources:
   binance_monthly_url: "https://data.binance.vision/data/futures/um/monthly/aggTrades/{symbol}/{symbol}-aggTrades-{ym}.zip"
