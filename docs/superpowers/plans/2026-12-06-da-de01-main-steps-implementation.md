@@ -275,7 +275,7 @@ git commit -m "feat(step1): project config, synthetic fixtures and GO/NO-GO raw 
   ```
 - Bảng `etl_manifest` trong DuckDB có khóa chính `PRIMARY KEY (venue, symbol, period)`. Với Binance theo tháng: `expected_files = 1`, `period = 'YYYY-MM'`. Với Bybit theo ngày: `expected_files = calendar.monthrange(year, month)[1]` (ví dụ `2025-09` là `30`, `2025-10` là `31`, `2025-11` là `30`), `period = 'YYYY-MM-DD'`.
 
-- [ ] **Step 1: Viết failing test cho SHA-256, `.CHECKSUM`, `should_skip` và `check_completeness`**
+- [x] **Step 1: Viết failing test cho SHA-256, `.CHECKSUM`, `should_skip` và `check_completeness`**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step2_manifest.py
@@ -308,27 +308,27 @@ def test_bybit_october_completeness_detects_missing_days(tmp_path: Path):
     assert rep.missing_periods == ["2025-10-31"] and rep.is_complete is False
 ```
 
-- [ ] **Step 2: Chạy pytest xác nhận FAIL**
+- [x] **Step 2: Chạy pytest xác nhận FAIL**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step2_manifest.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.manifest'`)
 
-- [ ] **Step 3: Cài đặt `src/perf_gate.py` và `src/manifest.py` (kèm chú thích tiếng Việt chi tiết)**
+- [x] **Step 3: Cài đặt `src/perf_gate.py` và `src/manifest.py` (kèm chú thích tiếng Việt chi tiết)**
 
 Dùng `INSERT OR REPLACE INTO etl_manifest ...` trong DuckDB. Hàm `compute_sha256` đọc theo chunk `1 MB` để không tốn RAM trên tệp `740 MB`.
 
-- [ ] **Step 4: Chạy pytest xác nhận PASS**
+- [x] **Step 4: Chạy pytest xác nhận PASS**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step2_manifest.py" -v`
 Expected: `3 passed`
 
-- [ ] **Step 5: Kịch bản kiểm thử hiệu năng & thống kê thực tế (`Perf-T2`)**
+- [x] **Step 5: Kịch bản kiểm thử hiệu năng & thống kê thực tế (`Perf-T2`)**
 
 Chạy script đo bằng `measure_perf` và ghi vào `05. Benchmark và Báo cáo/per_task_perf_log.md` cho 2 bài kiểm định tải lớn:
 1. **Tốc độ băm SHA-256 streaming:** Chạy `compute_sha256` trên tệp nén `>= 50 MB` (`binance_2025-10-10.zip` hoặc tệp nhị phân tạm `64 MB` nếu chạy offline). **Ngưỡng đạt:** tốc độ băm `>= 150 MB/s` và `peak_rss_delta_mb <= 15 MB`.
 2. **Độ trễ tra cứu Manifest quy mô nhiều năm:** Nạp `3.650` bản ghi trạng thái (`10` năm tệp ngày) vào `etl_manifest` DuckDB, đo thời gian thực hiện `1.000` lượt `should_skip` liên tiếp và `12` tháng `check_completeness`. **Ngưỡng đạt:** `1.000` lượt `should_skip` hoàn tất `< 1,0s` (`>= 1.000 lookups/s`), `12` tháng `check_completeness` hoàn tất `< 0,5s`, in rõ số tệp `loaded/missing` ra log.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add "02. Pipeline ETL/src/perf_gate.py" "02. Pipeline ETL/src/manifest.py" "03. Kiểm thử và Đối soát/03. Pytest suites/test_step2_manifest.py" "05. Benchmark và Báo cáo/per_task_perf_log.md"
