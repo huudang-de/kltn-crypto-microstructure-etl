@@ -12,3 +12,6 @@
 | Perf-T5 | idempotent_rerun_16_files | 16 files | 0.5246 | 30.50 files/s | 203.83 | files_skipped=16/16, loaded=0, speedup=12.3x vs cold | PASS | 2026-12-09T09:38:09Z |
 | Perf-T5 | delta_update_1_bybit_day | 60,000 rows | 1.0114 | 59,322.17 rows/s | 204.35 | files_loaded=1/16, skipped=15, speedup=6.3x vs cold | PASS | 2026-12-09T09:38:11Z |
 | Perf-T5 | reconcile_5_rules_2_1m | 2,100,000 rows | 0.4441 | 4,728,640.23 rows/s | 206.91 | rules_passed=5/5, violations=0, pairs_checked=2, max_diff=0.001128 | PASS | 2026-12-09T09:38:11Z |
+| Perf-T6 | etl03_schema_drift_fail_fast | 1,000,000 rows | 0.0495 | 20,202,224.26 rows/s | 3.46 | action=failed, error=SchemaValidationError, baseline_rows=1,000,000 | PASS | 2026-12-09T09:44:47Z |
+| Perf-T6 | etl04_corrupted_archive_fail_fast | 1 files | 0.0325 | 30.77 files/s | 0.16 | action=failed, error=CorruptedArchiveError | PASS | 2026-12-09T09:44:47Z |
+| Perf-T6 | etl06_mid_write_recovery_verify_1m | 1,000,000 rows | 0.0046 | 215,665,976.52 rows/s | 0.22 | tmp_files=0, sum_quote_vol=1,000,000,000.00 (100% match) | PASS | 2026-12-09T09:44:47Z |
