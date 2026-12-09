@@ -481,7 +481,7 @@ git commit -m "feat(step3): streaming ingest, 5-rule DQ quarantine and atomic Pa
   - `mart_cross_venue_1m`: `INNER JOIN` `mart_market_1m` của `binance` và `bybit` theo `(bucket_1m, symbol)` (**Review Focus 5**). Tính `mid_price = (vwap_binance + vwap_bybit) / 2.0`, `spread_bps = (vwap_bybit - vwap_binance) / mid_price * 10000.0`, `is_arbitrage_opportunity = ABS(spread_bps) > cfg.taker_fee_bps`, `is_dislocation_regime = ABS(spread_bps) > cfg.dislocation_bps`, `phase`, `event_window`, `session`.
   - `mart_session_1h`: từ giá đóng cửa (hoặc VWAP) mỗi **5 phút**, tính $r_{5m} = \ln(P_t / P_{t-1})$ trong cùng `(venue, symbol)`, lấy trung bình hoặc tổng hợp theo cặp ở khung 1 giờ: `realized_volatility = COALESCE(SQRT(SUM(r_5m * r_5m)), 0.0)` (dùng VWAP gộp 2 sàn theo khung 5 phút cho mỗi `symbol` để có 1 chuỗi giá đại diện mỗi cặp), `binance_vol_share = vol_binance / NULLIF(vol_binance + vol_bybit, 0)`, `bybit_vol_share = 1.0 - binance_vol_share`, `avg_spread_bps`, `max_spread_bps = MAX(ABS(spread_bps))`, `phase`, `session`.
 
-- [ ] **Step 1: Viết failing test kiểm chứng tính toán VWAP, TFI, CVD, Spread bps, nhãn `event_window`/`phase`/`session`, đường dẫn tiếng Việt và phút chỉ có 1 sàn**
+- [x] **Step 1: Viết failing test kiểm chứng tính toán VWAP, TFI, CVD, Spread bps, nhãn `event_window`/`phase`/`session`, đường dẫn tiếng Việt và phút chỉ có 1 sàn**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step4_mart.py
@@ -530,7 +530,7 @@ def test_marts_compute_exact_spread_cvd_and_windows_on_vietnamese_path(
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step4_mart.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.mart.builder'`)
 
-- [ ] **Step 3: Cài đặt `src/mart/builder.py`**
+- [x] **Step 3: Cài đặt `src/mart/builder.py`**
 
 Đọc staging bằng `read_parquet(f"{cfg.staging_dir.as_posix()}/venue=*/symbol=*/year_month=*/*.parquet", hive_partitioning=false)`. Ghi cả 3 bảng Mart qua tệp tạm `.tmp` rồi `os.replace` để Power BI đang mở file không đọc phải file ghi dở.
 
@@ -539,13 +539,13 @@ Expected: FAIL (`ModuleNotFoundError: No module named 'src.mart.builder'`)
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step4_mart.py" -v`
 Expected: `1 passed`
 
-- [ ] **Step 5: Kịch bản kiểm thử hiệu năng tổng hợp Mart & thống kê vi cấu trúc (`Perf-T4`)**
+- [x] **Step 5: Kịch bản kiểm thử hiệu năng tổng hợp Mart & thống kê vi cấu trúc (`Perf-T4`)**
 
 Dùng `measure_perf` chạy `build_all_marts` trên dữ liệu Staging quy mô lớn (`>= 2.000.000` dòng phủ đủ `1.440` phút của cả 2 sàn `binance` và `bybit` trong ngày cú sốc `2025-10-10` — dùng dữ liệu thật đã nạp hoặc sinh phân phối sát thật), ghi kết quả vào `05. Benchmark và Báo cáo/per_task_perf_log.md`:
 - **Thống kê đầu ra bắt buộc in rõ:** số dòng và dung lượng (KB) của từng file `mart_market_1m.parquet`, `mart_cross_venue_1m.parquet`, `mart_session_1h.parquet`; giá trị `min / median / P95 / max` của `spread_bps`; tỷ lệ phút `is_arbitrage_opportunity = True`; `min / max` của `tfi_1m` và `cvd_day`; `realized_volatility` cao nhất theo giờ.
 - **Ngưỡng đạt (Acceptance Gate):** Tổng thời gian dựng cả 3 bảng Mart `< 2,0s` (`throughput >= 1.500.000 staging_rows/s`), `peak_rss_delta_mb <= 300 MB`, và tổng dung lượng 3 file Parquet Mart cho 1 ngày `< 1,0 MB` (đảm bảo 3 tháng `< 30 MB` để Power BI Desktop nạp tức thì).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add "02. Pipeline ETL/src/mart" "03. Kiểm thử và Đối soát/03. Pytest suites/test_step4_mart.py" "05. Benchmark và Báo cáo/per_task_perf_log.md"
