@@ -687,7 +687,7 @@ git commit -m "feat(step5): incremental orchestrator, automated reconciliation a
     6. `test_ETL06_mid_write_failure_leaves_no_partial_partition`
   - `scripts/generate_test_report.py`: chạy `pytest --junitxml="05. Benchmark và Báo cáo/pytest_report.xml"` rồi chuyển thành bảng Markdown `05. Benchmark và Báo cáo/test_report.md` (cột: `Test Suite | Test Name | Status | Time (s)`).
 
-- [ ] **Step 1: Viết đầy đủ 6 hàm kiểm thử lỗi `ETL-01`..`ETL-06`**
+- [x] **Step 1: Viết đầy đủ 6 hàm kiểm thử lỗi `ETL-01`..`ETL-06`**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step6_fault_injection.py
@@ -763,23 +763,23 @@ def test_ETL06_mid_write_failure_leaves_no_partial_partition(sample_config, make
     assert duckdb.sql(f"SELECT trade_id FROM read_parquet('{(part_dir / 'part_2025-10.parquet').as_posix()}')").fetchone()[0] == "1"
 ```
 
-- [ ] **Step 2: Chạy pytest cho `test_step6_fault_injection.py`, sửa bất kỳ lỗ hổng nào phát hiện ở `ingest.py` / `pipeline.py`**
+- [x] **Step 2: Chạy pytest cho `test_step6_fault_injection.py`, sửa bất kỳ lỗ hổng nào phát hiện ở `ingest.py` / `pipeline.py`**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step6_fault_injection.py" -v`
 Expected: `6 passed`
 
-- [ ] **Step 3: Viết `scripts/generate_test_report.py` và sinh báo cáo kiểm thử**
+- [x] **Step 3: Viết `scripts/generate_test_report.py` và sinh báo cáo kiểm thử**
 
 Run (từ `PROJECT_ROOT`): `python scripts/generate_test_report.py`
 Expected: Tạo ra `05. Benchmark và Báo cáo/pytest_report.xml` và `05. Benchmark và Báo cáo/test_report.md` với `0 failed`.
 
-- [ ] **Step 4: Kịch bản kiểm thử thời gian phát hiện lỗi & khôi phục phân vùng lớn (`Perf-T6`)**
+- [x] **Step 4: Kịch bản kiểm thử thời gian phát hiện lỗi & khôi phục phân vùng lớn (`Perf-T6`)**
 
 Dùng `measure_perf` kiểm định tốc độ dừng an toàn (fail-fast) và bảo toàn dữ liệu trên một phân vùng Staging lớn đã có sẵn (`>= 1.000.000` dòng), ghi vào `05. Benchmark và Báo cáo/per_task_perf_log.md`:
 - Thử ghi đè bằng tệp sai cột (`ETL-03`), tệp nén hỏng (`ETL-04`) và lỗi giữa chừng trước lúc commit (`ETL-06`).
 - **Ngưỡng đạt (Acceptance Gate):** Thời gian phát hiện lỗi `ETL-03` và `ETL-04` `< 0,5s` (bắt lỗi ngay ở bước đọc header/archive, không tốn công quét dữ liệu); sau `ETL-06`, phân vùng cũ `1.000.000` dòng đọc lại khớp `100%` tổng `quote_volume` trong `< 0,2s` và `0` tệp `.tmp*` tồn đọng.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add "03. Kiểm thử và Đối soát/03. Pytest suites/test_step6_fault_injection.py" scripts/generate_test_report.py "05. Benchmark và Báo cáo/test_report.md" "05. Benchmark và Báo cáo/per_task_perf_log.md"
