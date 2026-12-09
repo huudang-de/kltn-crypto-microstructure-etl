@@ -25,6 +25,7 @@ venv/
 *.zip
 *.gz
 *.rar
+*.pbix
 
 # Office temp files & OS noise
 ~$*
