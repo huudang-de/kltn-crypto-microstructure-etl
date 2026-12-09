@@ -1,0 +1,9 @@
+symbol,metric,test_name,statistic,p_value,significant_0_01
+BTCUSDT,abs_spread_bps,kruskal_wallis_3_phases,65658.19910623721,0.0,True
+BTCUSDT,abs_spread_bps,mann_whitney_u_shock_vs_normal,231565309.0,0.0,True
+SOLUSDT,abs_spread_bps,kruskal_wallis_3_phases,65911.46205039613,0.0,True
+SOLUSDT,abs_spread_bps,mann_whitney_u_shock_vs_normal,232491852.0,0.0,True
+BTCUSDT,realized_volatility,kruskal_wallis_3_phases,1537.586741234023,0.0,True
+BTCUSDT,realized_volatility,mann_whitney_u_shock_vs_normal,67392.0,1.7370413749518234e-45,True
+SOLUSDT,realized_volatility,kruskal_wallis_3_phases,1532.6538074902046,0.0,True
+SOLUSDT,realized_volatility,mann_whitney_u_shock_vs_normal,67392.0,1.7370413749518234e-45,True

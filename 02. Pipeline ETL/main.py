@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 from typing import Sequence
 
+from src.analytics.shock_analysis import run_shock_analysis
 from src.bench.runner import run_benchmark_suite
 from src.config import load_config
 from src.downloader import build_download_plan, download_file
@@ -153,6 +154,19 @@ def _cmd_bench(
     return 0
 
 
+def _cmd_analyze(config_path: Path, *, out_dir: Path) -> int:
+    """Thực thi lệnh `analyze`: phân tích định lượng 3 hồi, kiểm định thống kê và xuất báo cáo DA."""
+    cfg = load_config(config_path)
+    out = run_shock_analysis(cfg, out_dir.resolve())
+    print(
+        f"[analyze] Hoàn tất phân tích 3 hồi -> "
+        f"{out.phase_summary_csv.name}, {out.oct10_windows_csv.name}, "
+        f"{out.hypothesis_tests_csv.name}, {out.lead_lag_csv.name}, {out.markdown_summary.name} "
+        f"tại {out.markdown_summary.parent}"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Khởi tạo bộ phân tích tham số dòng lệnh CLI một điểm vào cho pipeline DA-DE01."""
     parser = argparse.ArgumentParser(
@@ -210,6 +224,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Thư mục xuất kết quả CSV và biểu đồ PNG",
     )
 
+    # Lệnh con: analyze
+    p_analyze = subparsers.add_parser(
+        "analyze",
+        help="Phân tích định lượng 3 hồi, kiểm định thống kê & lead-lag từ tầng Mart",
+    )
+    p_analyze.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "05. Benchmark và Báo cáo",
+        help="Thư mục xuất các bảng CSV phân tích và báo cáo Markdown",
+    )
+
     return parser
 
 
@@ -246,6 +272,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             raw_dir=args.raw_dir,
             out_dir=args.out_dir,
         )
+    if args.command == "analyze":
+        return _cmd_analyze(args.config, out_dir=args.out_dir)
 
     parser.print_help()
     return 1
