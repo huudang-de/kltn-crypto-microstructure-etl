@@ -1,0 +1,4 @@
+codec,bytes,ratio_vs_csv
+csv,173686222,1.0
+parquet_snappy,21334714,8.14
+parquet_zstd,14596508,11.9

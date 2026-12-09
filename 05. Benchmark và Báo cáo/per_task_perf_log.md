@@ -15,3 +15,7 @@
 | Perf-T6 | etl03_schema_drift_fail_fast | 1,000,000 rows | 0.0495 | 20,202,224.26 rows/s | 3.46 | action=failed, error=SchemaValidationError, baseline_rows=1,000,000 | PASS | 2026-12-09T09:44:47Z |
 | Perf-T6 | etl04_corrupted_archive_fail_fast | 1 files | 0.0325 | 30.77 files/s | 0.16 | action=failed, error=CorruptedArchiveError | PASS | 2026-12-09T09:44:47Z |
 | Perf-T6 | etl06_mid_write_recovery_verify_1m | 1,000,000 rows | 0.0046 | 215,665,976.52 rows/s | 0.22 | tmp_files=0, sum_quote_vol=1,000,000,000.00 (100% match) | PASS | 2026-12-09T09:44:47Z |
+| Perf-T7 | benchmark_s1_load_09_500k | 500,000 rows | 1.9903 | 251,221.27 rows/s | 354.41 (total RSS) | proposed=1.99s/4.69MB vs baseline=6.13s/55.81MB (528.72MB RSS) | PASS | 2026-12-09T10:20:22Z |
+| Perf-T7 | benchmark_s2_progressive_1_5m | 1,500,000 rows | 5.8787 | 255,157.41 rows/s | 398.26 (total RSS) | proposed=5.88s/14.04MB vs baseline=37.01s/167.43MB (724.71MB RSS), zstd_ratio=11.90x (>=8x), snappy_ratio=8.14x | PASS | 2026-12-09T10:20:22Z |
+| Perf-T7 | benchmark_s3_rerun_unchanged | 1,500,000 rows | 0.5602 | 0.00 rows/s (0 loaded) | 383.38 (total RSS) | proposed=0.56s (0/6 files) vs baseline=18.82s (6/6 files, 724.30MB RSS), speedup=33.59x (>=15x) | PASS | 2026-12-09T10:20:22Z |
+| Perf-T7 | benchmark_s4_bybit_oct_delta | 200,001 rows | 3.3419 | 59,846.70 rows/s | 400.73 (total RSS) | proposed=3.34s (1/6 files, 200,001 rows) vs baseline=20.83s (6/6 files, 1,500,001 rows, 730.31MB RSS), speedup=6.23x | PASS | 2026-12-09T10:20:22Z |

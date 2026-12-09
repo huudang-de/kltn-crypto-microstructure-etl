@@ -1,8 +1,10 @@
 import argparse
+from dataclasses import replace
 from pathlib import Path
 import sys
 from typing import Sequence
 
+from src.bench.runner import run_benchmark_suite
 from src.config import load_config
 from src.downloader import build_download_plan, download_file
 from src.manifest import ManifestStore
@@ -117,6 +119,40 @@ def _cmd_reconcile(config_path: Path) -> int:
     return 0 if all_passed else 1
 
 
+def _cmd_bench(
+    config_path: Path,
+    *,
+    repeats: int,
+    symbols: Sequence[str] | None,
+    raw_dir: Path | None,
+    out_dir: Path,
+) -> int:
+    """Thực thi lệnh `bench`: chạy benchmark đối chứng S1–S4 và xuất CSV/biểu đồ PNG."""
+    cfg = load_config(config_path)
+    if raw_dir is not None:
+        cfg = replace(cfg, raw_dir=raw_dir.resolve())
+
+    target_symbols = tuple(symbols) if symbols else ("BTCUSDT",)
+    out_dir_resolved = out_dir.resolve()
+    out_csv = out_dir_resolved / "benchmark_results.csv"
+    out_chart = out_dir_resolved / "benchmark_comparison.png"
+    comp_csv = out_dir_resolved / "compression_benchmark.csv"
+
+    df = run_benchmark_suite(
+        cfg,
+        repeats=repeats,
+        symbols=target_symbols,
+        out_csv=out_csv,
+        out_chart=out_chart,
+        compression_csv=comp_csv,
+    )
+    print(
+        f"[bench] Hoàn tất {len(df)} lượt đo (repeats={repeats}) -> "
+        f"{out_csv.name}, {comp_csv.name}, {out_chart.name} tại {out_dir_resolved}"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Khởi tạo bộ phân tích tham số dòng lệnh CLI một điểm vào cho pipeline DA-DE01."""
     parser = argparse.ArgumentParser(
@@ -159,6 +195,21 @@ def build_parser() -> argparse.ArgumentParser:
     # Lệnh con: reconcile
     subparsers.add_parser("reconcile", help="Chạy đối soát 5 quy tắc trên Staging/Manifest/Mart")
 
+    # Lệnh con: bench
+    p_bench = subparsers.add_parser(
+        "bench",
+        help="Chạy benchmark đối chứng S1–S4 (DuckDB+Parquet vs Pandas+CSV)",
+    )
+    p_bench.add_argument("--repeats", type=int, default=3, help="Số lần lặp mỗi kịch bản (mặc định 3)")
+    p_bench.add_argument("--symbols", nargs="+", default=None, help="Danh sách cặp giao dịch (mặc định BTCUSDT)")
+    p_bench.add_argument("--raw-dir", type=Path, default=None, help="Ghi đè thư mục dữ liệu thô đầu vào")
+    p_bench.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "05. Benchmark và Báo cáo",
+        help="Thư mục xuất kết quả CSV và biểu đồ PNG",
+    )
+
     return parser
 
 
@@ -187,6 +238,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     if args.command == "reconcile":
         return _cmd_reconcile(args.config)
+    if args.command == "bench":
+        return _cmd_bench(
+            args.config,
+            repeats=args.repeats,
+            symbols=args.symbols,
+            raw_dir=args.raw_dir,
+            out_dir=args.out_dir,
+        )
 
     parser.print_help()
     return 1
