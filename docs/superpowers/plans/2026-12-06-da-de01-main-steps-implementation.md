@@ -605,7 +605,7 @@ git commit -m "feat(step4): build 1m market, 1m cross-venue spread and 1h sessio
   - `python main.py run --from 2025-09 --to 2025-11 [--mode incremental|full]` (trả exit code `0` nếu `summary.ok`, `1` nếu lỗi)
   - `python main.py reconcile`
 
-- [ ] **Step 1: Viết failing test cho nạp tăng dần 09→10→11, chạy lại bỏ qua 100%, cập nhật 1 ngày Bybit không mất ngày khác và đối soát `TC-REC`**
+- [x] **Step 1: Viết failing test cho nạp tăng dần 09→10→11, chạy lại bỏ qua 100%, cập nhật 1 ngày Bybit không mất ngày khác và đối soát `TC-REC`**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step5_incremental_reconcile.py
@@ -644,13 +644,13 @@ def test_incremental_progression_rerun_and_single_day_overwrite(sample_config, m
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step5_incremental_reconcile.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.pipeline'`)
 
-- [ ] **Step 3: Cài đặt `src/reconcile.py`, `src/pipeline.py` và `main.py`**
-- [ ] **Step 4: Chạy toàn bộ pytest từ Task 1–5 xác nhận PASS**
+- [x] **Step 3: Cài đặt `src/reconcile.py`, `src/pipeline.py` và `main.py`**
+- [x] **Step 4: Chạy toàn bộ pytest từ Task 1–5 xác nhận PASS**
 
 Run: `pytest -v`
 Expected: tất cả test đều PASS
 
-- [ ] **Step 5: Kịch bản kiểm thử hiệu năng Nạp tăng dần vs. Chạy lại vs. Cập nhật 1 ngày (`Perf-T5`)**
+- [x] **Step 5: Kịch bản kiểm thử hiệu năng Nạp tăng dần vs. Chạy lại vs. Cập nhật 1 ngày (`Perf-T5`)**
 
 Trên tập dữ liệu nhiều tệp (`1` tệp tháng Binance + `15` tệp ngày Bybit, tổng `>= 1.500.000` dòng), dùng `measure_perf` đo và đối chiếu 3 lượt gọi `run_pipeline` liên tiếp, ghi vào `05. Benchmark và Báo cáo/per_task_perf_log.md`:
 1. **Lượt 1 (Cold Load 16 tệp + Mart + 5 rule Đối soát):** Ghi nhận `T_cold`, số dòng nạp, và sai số đối soát `|Σ staging - Σ mart_1m|`.
@@ -658,7 +658,7 @@ Trên tập dữ liệu nhiều tệp (`1` tệp tháng Binance + `15` tệp ng�
 3. **Lượt 3 (Delta Update – chỉ sửa 1 tệp ngày Bybit):** Ghi nhận `T_delta` (`1` tệp nạp lại + dựng lại Mart + đối soát).
 - **Ngưỡng đạt (Acceptance Gate):** `T_rerun <= T_cold / 10` (chạy lại nhanh hơn nạp mới ít nhất **`10×`**); `T_delta <= T_cold / 3` (cập nhật 1 ngày nhanh hơn nạp lại toàn bộ ít nhất **`3×`**); thời gian chạy bộ 5 quy tắc `run_reconciliation` `< 1,0s` với `0` vi phạm.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add "02. Pipeline ETL/src/reconcile.py" "02. Pipeline ETL/src/pipeline.py" "02. Pipeline ETL/main.py" "03. Kiểm thử và Đối soát/03. Pytest suites/test_step5_incremental_reconcile.py" "05. Benchmark và Báo cáo/per_task_perf_log.md"
