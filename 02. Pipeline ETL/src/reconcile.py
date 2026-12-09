@@ -161,7 +161,13 @@ def run_reconciliation(cfg: PipelineConfig, store: ManifestStore) -> list[CheckR
                     """
                 ).fetchall()
 
-            bad_pairs = [r for r in rec_002_rows if float(r[4]) > 1e-2]
+            # Kết hợp ngưỡng tuyệt đối 1e-2 cho tập nhỏ và ngưỡng tương đối 1e-11 cho tập hàng nghìn tỷ USDT
+            # (trên 517,9 triệu dòng thật, sai số làm tròn IEEE-754 DOUBLE ~10^-13 có thể đạt ~0.23 USDT).
+            bad_pairs = [
+                r
+                for r in rec_002_rows
+                if float(r[4]) > max(1e-2, max(abs(float(r[2])), abs(float(r[3]))) * 1e-11)
+            ]
             max_diff = max((float(r[4]) for r in rec_002_rows), default=0.0)
             tc_rec_002 = CheckResult(
                 check_id="TC-REC-002",

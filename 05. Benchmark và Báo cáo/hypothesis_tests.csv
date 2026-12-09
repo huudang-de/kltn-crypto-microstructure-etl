@@ -1,9 +1,9 @@
 symbol,metric,test_name,statistic,p_value,significant_0_01
-BTCUSDT,abs_spread_bps,kruskal_wallis_3_phases,65658.19910623721,0.0,True
-BTCUSDT,abs_spread_bps,mann_whitney_u_shock_vs_normal,231565309.0,0.0,True
-SOLUSDT,abs_spread_bps,kruskal_wallis_3_phases,65911.46205039613,0.0,True
-SOLUSDT,abs_spread_bps,mann_whitney_u_shock_vs_normal,232491852.0,0.0,True
-BTCUSDT,realized_volatility,kruskal_wallis_3_phases,1537.586741234023,0.0,True
-BTCUSDT,realized_volatility,mann_whitney_u_shock_vs_normal,67392.0,1.7370413749518234e-45,True
-SOLUSDT,realized_volatility,kruskal_wallis_3_phases,1532.6538074902046,0.0,True
-SOLUSDT,realized_volatility,mann_whitney_u_shock_vs_normal,67392.0,1.7370413749518234e-45,True
+BTCUSDT,abs_spread_bps,kruskal_wallis_3_phases,805.4829474855214,1.2348105175172781e-175,True
+BTCUSDT,abs_spread_bps,mann_whitney_u_shock_vs_normal,152379431.0,9.54624717636379e-174,True
+SOLUSDT,abs_spread_bps,kruskal_wallis_3_phases,1351.2814847506816,3.740708249075884e-294,True
+SOLUSDT,abs_spread_bps,mann_whitney_u_shock_vs_normal,161576007.0,2.23900462706185e-290,True
+BTCUSDT,realized_volatility,kruskal_wallis_3_phases,475.37726363406,5.931148404338472e-104,True
+BTCUSDT,realized_volatility,mann_whitney_u_shock_vs_normal,54642.0,1.3808350994758444e-18,True
+SOLUSDT,realized_volatility,kruskal_wallis_3_phases,206.1650403316744,1.7054159141321e-45,True
+SOLUSDT,realized_volatility,mann_whitney_u_shock_vs_normal,55194.0,1.703371006197215e-19,True
