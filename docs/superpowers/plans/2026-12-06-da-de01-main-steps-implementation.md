@@ -909,7 +909,7 @@ git commit -m "feat(step7): benchmark harness comparing DuckDB+Parquet increment
   - Quy ước dấu `lead_lag`: `corr(return_binance[t], return_bybit[t + lag])` với `lag > 0` đạt cực đại nghĩa là **Binance dẫn giá trước Bybit `lag` phút**; `lag < 0` đạt cực đại nghĩa là **Bybit dẫn giá trước**.
 - Produces in `scripts/clean_rerun.ps1`: tạo môi trường ảo sạch `.venv_clean`, cài `requirements.txt`, chạy toàn bộ `pytest`, sinh landing demo 3 tháng và chạy trọn luồng `probe` → `run` → `reconcile` → `bench` → `analyze`, kiểm tra đủ 3 file Parquet tầng Mart cho Power BI rồi in `CLEAN RERUN: PASS`.
 
-- [ ] **Step 1: Viết failing test kiểm chứng độ nhạy ngưỡng phí `5 / 10.5 / 20 bps`, `Volume Spike Ratio`, kiểm định `Kruskal-Wallis` và phát hiện sàn dẫn giá `lead_lag`**
+- [x] **Step 1: Viết failing test kiểm chứng độ nhạy ngưỡng phí `5 / 10.5 / 20 bps`, `Volume Spike Ratio`, kiểm định `Kruskal-Wallis` và phát hiện sàn dẫn giá `lead_lag`**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step8_shock_analysis.py
@@ -958,20 +958,20 @@ def test_shock_analysis_exports_all_tables_and_detects_phase_shift(
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step8_shock_analysis.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.analytics.shock_analysis'`)
 
-- [ ] **Step 3: Cài đặt `src/analytics/shock_analysis.py`, nối subcommand `analyze` vào `main.py`, viết `README.md` (kèm hướng dẫn `Get Data -> Parquet` trong Power BI Desktop) và `scripts/clean_rerun.ps1`**
-- [ ] **Step 4: Chạy toàn bộ pytest xác nhận PASS**
+- [x] **Step 3: Cài đặt `src/analytics/shock_analysis.py`, nối subcommand `analyze` vào `main.py`, viết `README.md` (kèm hướng dẫn `Get Data -> Parquet` trong Power BI Desktop) và `scripts/clean_rerun.ps1`**
+- [x] **Step 4: Chạy toàn bộ pytest xác nhận PASS**
 
 Run: `pytest -v`
 Expected: 100% test PASS.
 
-- [ ] **Step 5: Kịch bản kiểm thử hiệu năng phân tích DA 3 tháng & End-to-End Clean Rerun (`Perf-T8`)**
+- [x] **Step 5: Kịch bản kiểm thử hiệu năng phân tích DA 3 tháng & End-to-End Clean Rerun (`Perf-T8`)**
 
 1. Dùng `measure_perf` chạy `run_shock_analysis` trên bộ Mart quy mô 3 tháng (`~131.040` khung phút × 2 cặp = `~262.080` dòng Mart), ghi vào `05. Benchmark và Báo cáo/per_task_perf_log.md` và `shock_analysis_summary.md`.
    - **Thống kê bắt buộc in rõ:** Trung vị & `P95/P99` của `spread_bps` theo 3 hồi; tỷ lệ vượt phí ở 3 ngưỡng `5 / 10,5 / 20 bps`; giá trị `H-statistic` & `p-value` của kiểm định `Kruskal-Wallis`; độ trễ `lag` có tương quan chéo cực đại giữa Binance và Bybit; hệ số `Volume Spike Ratio` của cửa sổ `20:50–21:30 UTC` ngày `10/10/2025`.
    - **Ngưỡng đạt:** Toàn bộ `run_shock_analysis` hoàn tất trong **`< 3,0s`** với `peak_rss_delta_mb <= 200 MB`.
 2. Chạy `powershell -ExecutionPolicy Bypass -File scripts/clean_rerun.ps1` bấm giờ tổng thời gian tái lập từ môi trường trắng đến khi xuất đủ 3 bảng Parquet cho Power BI. Dòng cuối bắt buộc in `CLEAN RERUN: PASS`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add "02. Pipeline ETL/src/analytics" "02. Pipeline ETL/main.py" "03. Kiểm thử và Đối soát/03. Pytest suites/test_step8_shock_analysis.py" scripts/clean_rerun.ps1 README.md "05. Benchmark và Báo cáo"
