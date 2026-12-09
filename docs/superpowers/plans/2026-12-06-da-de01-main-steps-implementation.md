@@ -823,7 +823,7 @@ git commit -m "test(step6): ETL-01..06 controlled fault injection suite and auto
 
   - Cột bắt buộc của `out_csv`: `scenario, approach, repeat, files_loaded, rows_loaded, elapsed_sec, throughput_rows_per_sec, peak_rss_mb, storage_mb`.
 
-- [ ] **Step 1: Viết failing smoke test cho `run_benchmark_suite` (`repeats=1` trên dữ liệu mô phỏng 3 tháng)**
+- [x] **Step 1: Viết failing smoke test cho `run_benchmark_suite` (`repeats=1` trên dữ liệu mô phỏng 3 tháng)**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step7_benchmark.py
@@ -853,7 +853,7 @@ def test_benchmark_s1_to_s4_compares_proposed_vs_baseline(sample_config, make_bi
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step7_benchmark.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.bench.runner'`)
 
-- [ ] **Step 3: Cài đặt `baseline_pandas.py`, `runner.py` và nối subcommand `bench` vào `main.py`**
+- [x] **Step 3: Cài đặt `baseline_pandas.py`, `runner.py` và nối subcommand `bench` vào `main.py`**
 
 Lưu ý trong `S4`: sao lưu file ngày Bybit tháng 10 ra bản tạm trước khi sửa 1 dòng để sau khi đo xong khôi phục nguyên trạng thư mục `raw_dir`.
 
@@ -862,7 +862,7 @@ Lưu ý trong `S4`: sao lưu file ngày Bybit tháng 10 ra bản tạm trước 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step7_benchmark.py" -v`
 Expected: `1 passed`
 
-- [ ] **Step 5: Kịch bản chạy Benchmark đối chứng quy mô thực tế (`Perf-T7`)**
+- [x] **Step 5: Kịch bản chạy Benchmark đối chứng quy mô thực tế (`Perf-T7`)**
 
 Chạy `python main.py bench --repeats 3` trên dữ liệu quy mô lớn (`>= 1.500.000` dòng phủ 3 tháng `2025-09`..`2025-11`, hoặc toàn bộ các tệp thật đã tải trong `data/raw/`), xuất kết quả vào `05. Benchmark và Báo cáo/`:
 - `benchmark_results.csv` & bảng tóm tắt trung vị trong `per_task_perf_log.md` cho `S1`–`S4` (`proposed_duckdb_parquet` vs `baseline_pandas_csv`).
@@ -870,7 +870,7 @@ Chạy `python main.py bench --repeats 3` trên dữ liệu quy mô lớn (`>= 1
 - `benchmark_comparison.png` (biểu đồ so sánh thời gian, Peak RSS và dung lượng).
 - **Ngưỡng kiểm chứng bắt buộc:** Ở `S2`, `Parquet ZSTD` nhỏ hơn `CSV` của baseline **`>= 8×`**; ở `S3` (chạy lại không đổi), phương án đề xuất (`0` file nạp lại) nhanh hơn `baseline_pandas_csv` **`>= 15×`** và tốn ít `Peak RSS` hơn rõ rệt.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add "02. Pipeline ETL/src/bench" "02. Pipeline ETL/main.py" "03. Kiểm thử và Đối soát/03. Pytest suites/test_step7_benchmark.py" "05. Benchmark và Báo cáo"
