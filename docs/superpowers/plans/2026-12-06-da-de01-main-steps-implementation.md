@@ -386,7 +386,7 @@ git commit -m "feat(step2): DuckDB manifest store, SHA-256 checksum, completenes
   4. Chuẩn hóa đúng 11 cột `Canonical_Data_Dictionary.md` (`venue, market_type, symbol, trade_id, trade_ts_utc, trade_date, price, quantity, quote_volume, taker_side, ingest_batch_id`), trong đó Bybit tính mili giây bằng `ROUND(timestamp * 1000)::BIGINT` (**Review Focus 1**), Binance `is_buyer_maker=True -> 'SELL'`, `False -> 'BUY'`.
   5. Ghi nguyên tử: xuất ra tệp tạm `.tmp_{batch_id}.parquet` (nén `ZSTD`), nếu `fail_before_commit=True` (dùng cho test `ETL-06`) thì xóa tệp tạm và ném `RuntimeError`; ngược lại dùng `os.replace` đổi tên thành `staging/venue={venue}/symbol={symbol}/year_month={year_month}/part_{period}.parquet`. Dòng lỗi (nếu `> 0`) ghi vào `quarantine/venue={venue}/symbol={symbol}/part_{period}_{batch_id}.parquet` kèm cột `quarantine_reason`.
 
-- [ ] **Step 1: Viết failing test kiểm chứng chuẩn hóa 11 cột, độ chính xác mili giây Bybit, cột thừa `RPI`, file Binance không tiêu đề và 5 lý do Quarantine**
+- [x] **Step 1: Viết failing test kiểm chứng chuẩn hóa 11 cột, độ chính xác mili giây Bybit, cột thừa `RPI`, file Binance không tiêu đề và 5 lý do Quarantine**
 
 ```python
 # 03. Kiểm thử và Đối soát/03. Pytest suites/test_step3_ingest_validate.py
@@ -427,27 +427,27 @@ def test_binance_headerless_and_buyer_maker_mapping(sample_config, make_binance_
     assert side == "SELL" and qv == 2000.0
 ```
 
-- [ ] **Step 2: Chạy pytest xác nhận FAIL**
+- [x] **Step 2: Chạy pytest xác nhận FAIL**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step3_ingest_validate.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.ingest'`)
 
-- [ ] **Step 3: Cài đặt `src/downloader.py` và `src/ingest.py`**
+- [x] **Step 3: Cài đặt `src/downloader.py` và `src/ingest.py`**
 
 Với tệp `.zip` của Binance, mở luồng tệp CSV bên trong bằng `zipfile.ZipFile` sang một tệp tạm stream hoặc đọc trực tiếp vào bảng tạm DuckDB in-memory rồi chạy SQL phân tách valid/quarantine và `COPY ... TO ... (FORMAT PARQUET, COMPRESSION ZSTD)`. Với `.csv.gz` của Bybit, DuckDB `read_csv(..., auto_detect=false, all_varchar=true)` đọc trực tiếp nén gzip không cần giải nén trung gian.
 
-- [ ] **Step 4: Chạy pytest xác nhận PASS**
+- [x] **Step 4: Chạy pytest xác nhận PASS**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step3_ingest_validate.py" -v`
 Expected: `2 passed`
 
-- [ ] **Step 5: Kịch bản kiểm thử hiệu năng & thống kê chất lượng dữ liệu thực tế (`Perf-T3`)**
+- [x] **Step 5: Kịch bản kiểm thử hiệu năng & thống kê chất lượng dữ liệu thực tế (`Perf-T3`)**
 
 Dùng `measure_perf` chạy `ingest_single_file` trong thư mục tạm trên tệp thật `BTCUSDT-aggTrades-2025-10-10.zip` (`4.324.091` dòng; hoặc tệp nén sinh `1.000.000` dòng có trộn `1.000` dòng vi phạm đủ 5 rule DQ nếu không có sẵn file thật), ghi kết quả vào `05. Benchmark và Báo cáo/per_task_perf_log.md`:
 - **Thống kê đầu ra bắt buộc in rõ:** `valid_rows`, `quarantine_rows` (chi tiết số dòng theo từng `quarantine_reason`), dung lượng file nén đầu vào so với `part_*.parquet` (ZSTD), tỷ lệ nén so với CSV giải nén, và tổng `SUM(quote_volume)` (USDT).
 - **Ngưỡng đạt (Acceptance Gate):** `throughput >= 800.000 rows/s` (4,32M dòng hoàn tất `< 5,5s`), `peak_rss_delta_mb <= 350 MB`, tỷ lệ nén `Parquet ZSTD <= 25 MB` cho 4,32M dòng (nén `>= 10×` so với CSV giải nén `278 MB`), và `valid_rows + quarantine_rows == tổng dòng gốc`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add "02. Pipeline ETL/src/downloader.py" "02. Pipeline ETL/src/ingest.py" "03. Kiểm thử và Đối soát/03. Pytest suites/test_step3_ingest_validate.py" "05. Benchmark và Báo cáo/per_task_perf_log.md"
@@ -525,7 +525,7 @@ def test_marts_compute_exact_spread_cvd_and_windows_on_vietnamese_path(
     assert cv[3] == "2_shock" and cv[4] == "40m_cascade_2050_2130" and cv[5] == "Late"
 ```
 
-- [ ] **Step 2: Chạy pytest xác nhận FAIL**
+- [x] **Step 2: Chạy pytest xác nhận FAIL**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step4_mart.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.mart.builder'`)
@@ -534,7 +534,7 @@ Expected: FAIL (`ModuleNotFoundError: No module named 'src.mart.builder'`)
 
 Đọc staging bằng `read_parquet(f"{cfg.staging_dir.as_posix()}/venue=*/symbol=*/year_month=*/*.parquet", hive_partitioning=false)`. Ghi cả 3 bảng Mart qua tệp tạm `.tmp` rồi `os.replace` để Power BI đang mở file không đọc phải file ghi dở.
 
-- [ ] **Step 4: Chạy pytest xác nhận PASS**
+- [x] **Step 4: Chạy pytest xác nhận PASS**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step4_mart.py" -v`
 Expected: `1 passed`
@@ -639,7 +639,7 @@ def test_incremental_progression_rerun_and_single_day_overwrite(sample_config, m
     assert all(c.passed for c in s3.reconciliations)
 ```
 
-- [ ] **Step 2: Chạy pytest xác nhận FAIL**
+- [x] **Step 2: Chạy pytest xác nhận FAIL**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step5_incremental_reconcile.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.pipeline'`)
@@ -848,7 +848,7 @@ def test_benchmark_s1_to_s4_compares_proposed_vs_baseline(sample_config, make_bi
     assert csv_out.exists() and chart_out.exists() and comp_out.exists()
 ```
 
-- [ ] **Step 2: Chạy pytest xác nhận FAIL**
+- [x] **Step 2: Chạy pytest xác nhận FAIL**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step7_benchmark.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.bench.runner'`)
@@ -857,7 +857,7 @@ Expected: FAIL (`ModuleNotFoundError: No module named 'src.bench.runner'`)
 
 Lưu ý trong `S4`: sao lưu file ngày Bybit tháng 10 ra bản tạm trước khi sửa 1 dòng để sau khi đo xong khôi phục nguyên trạng thư mục `raw_dir`.
 
-- [ ] **Step 4: Chạy pytest xác nhận PASS**
+- [x] **Step 4: Chạy pytest xác nhận PASS**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step7_benchmark.py" -v`
 Expected: `1 passed`
@@ -953,7 +953,7 @@ def test_shock_analysis_exports_all_tables_and_detects_phase_shift(
     assert out.oct10_windows_csv.exists() and out.lead_lag_csv.exists() and out.markdown_summary.exists()
 ```
 
-- [ ] **Step 2: Chạy pytest xác nhận FAIL**
+- [x] **Step 2: Chạy pytest xác nhận FAIL**
 
 Run: `pytest "../03. Kiểm thử và Đối soát/03. Pytest suites/test_step8_shock_analysis.py" -v`
 Expected: FAIL (`ModuleNotFoundError: No module named 'src.analytics.shock_analysis'`)
