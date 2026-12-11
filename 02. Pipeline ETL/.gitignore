@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+data/raw/**
+data/staging/**
+data/mart/**
+data/quarantine/**
+!data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+*.gz

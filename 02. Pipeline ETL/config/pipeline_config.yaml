@@ -1,0 +1,28 @@
+paths:
+  raw_dir: data/raw
+  staging_dir: data/staging
+  mart_dir: data/mart
+  quarantine_dir: data/quarantine
+  db_path: data/metadata.duckdb
+
+scope:
+  symbols:
+    - BTCUSDT
+    - SOLUSDT
+  venues:
+    - binance
+    - bybit
+  market_type: perp_usdt
+  months:
+    - "2025-09"
+    - "2025-10"
+    - "2025-11"
+
+thresholds:
+  taker_fee_bps: 10.5 # Ngưỡng tổng phí taker hai chân để xác định cơ hội arbitrage.
+  dislocation_bps: 20.0 # Ngưỡng chênh lệch giá để xác định cơ hội arbitrage.
+
+sources:
+  binance_monthly_url: "https://data.binance.vision/data/futures/um/monthly/aggTrades/{symbol}/{symbol}-aggTrades-{ym}.zip"
+  binance_daily_url: "https://data.binance.vision/data/futures/um/daily/aggTrades/{symbol}/{symbol}-aggTrades-{ymd}.zip"
+  bybit_daily_url: "https://public.bybit.com/trading/{symbol}/{symbol}{ymd}.csv.gz"
